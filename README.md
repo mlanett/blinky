@@ -13,4 +13,4 @@ open build/Blinky.app
 
 The build produces a locally signed app for the Mac's native architecture. To keep it, move the app from the build folder to Applications.
 
-Blinky samples CPU activity four times per second. The LEDs rise immediately and fade over subsequent samples so short bursts are easier to see.
+Blinky samples CPU activity once per second. The LEDs rise immediately and fade over subsequent samples so short bursts are easier to see.

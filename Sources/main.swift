@@ -3,7 +3,7 @@ import AppKit
 @MainActor
 final class Blinky: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private static let segments = 6
-    private static let sampleInterval: TimeInterval = 0.25
+    private static let sampleInterval: TimeInterval = 1
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private var sampler = CPUSampler()
     private var timer: Timer?
@@ -22,7 +22,7 @@ final class Blinky: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let timer = Timer(timeInterval: Self.sampleInterval, target: self,
                           selector: #selector(refresh), userInfo: nil, repeats: true)
-        timer.tolerance = 0.025
+        timer.tolerance = 0.1
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
     }
