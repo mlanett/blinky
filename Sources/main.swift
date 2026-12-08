@@ -1,20 +1,21 @@
 import AppKit
 
 @MainActor
-final class Blinky: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class Blinky: NSObject, NSApplicationDelegate {
     private static let segments = 6
     private static let sampleInterval: TimeInterval = 1
     private let cpuKinds = readCPUKinds()
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private var sampler = CPUSampler()
     private var timer: Timer?
-    private var utilization: [Double] = []
     private var displayed: [Double] = []
     private var lastLevels: [Int] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let menu = NSMenu()
-        menu.delegate = self
+        let quit = menu.addItem(withTitle: "Quit Blinky",
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        quit.target = NSApp
         statusItem.menu = menu
         statusItem.button?.setAccessibilityLabel("Blinky CPU activity")
 
@@ -30,7 +31,6 @@ final class Blinky: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func refresh() {
         guard let sample = sampler.sample() else { return }
-        utilization = sample
 
         if displayed.count == sample.count {
             displayed = zip(sample, displayed).map { max($0, $1 * 0.18) }
@@ -77,24 +77,6 @@ final class Blinky: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         image.isTemplate = false
         statusItem.button?.image = image
-    }
-
-    func menuNeedsUpdate(_ menu: NSMenu) {
-        menu.removeAllItems()
-        if utilization.isEmpty {
-            menu.addItem(withTitle: "Collecting CPU activity…", action: nil, keyEquivalent: "")
-        } else {
-            for (index, usage) in utilization.enumerated() {
-                let percent = (usage * 100).formatted(.number.precision(.fractionLength(1)))
-                let type = cpuKinds[index].map { " (\($0.rawValue))" } ?? ""
-                menu.addItem(withTitle: "CPU \(index + 1)\(type)   \(percent)%",
-                             action: nil, keyEquivalent: "")
-            }
-        }
-        menu.addItem(.separator())
-        let quit = menu.addItem(withTitle: "Quit Blinky",
-                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        quit.target = NSApp
     }
 }
 
