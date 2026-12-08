@@ -55,13 +55,12 @@ final class Blinky: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let image = NSImage(size: size, flipped: false) { _ in
             let active = NSColor(srgbRed: 0.23, green: 0.80, blue: 0.36, alpha: 1)
             let top = NSColor(srgbRed: 0.69, green: 0.95, blue: 0.38, alpha: 1)
-            let inactive = NSColor(srgbRed: 0.30, green: 0.55, blue: 0.34, alpha: 1)
             let border = NSColor(srgbRed: 0.05, green: 0.10, blue: 0.06, alpha: 0.55)
             var x = outline
             for (level, width) in zip(levels, widths) {
-                for row in 0..<Self.segments {
+                for row in 0..<level {
                     let isPeak = row == level - 1
-                    let color = row >= level ? inactive : (isPeak ? top : active)
+                    let color = isPeak ? top : active
                     let rect = NSRect(x: x, y: outline + CGFloat(row) * rowSpacing,
                                       width: width, height: ledHeight)
                     if isPeak {

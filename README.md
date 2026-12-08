@@ -1,6 +1,6 @@
 # Blinky
 
-Blinky shows CPU activity in the macOS menu bar. Each vertical stack represents one logical CPU, with six green LEDs that light up as utilization rises. Efficiency cores use narrower stacks when macOS exposes their type. The highest lit LED in each stack has a subtle outline. Click the meter to see the latest percentages or quit.
+Blinky shows CPU activity in the macOS menu bar. Each vertical stack represents one logical CPU, with up to six green LEDs as utilization rises. Efficiency cores use narrower stacks when macOS exposes their type. The highest lit LED in each stack has a subtle outline. Click the meter to see the latest percentages or quit.
 
 ## Build and run
 
